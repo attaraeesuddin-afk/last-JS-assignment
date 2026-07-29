@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIBRARY MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" >
+        <h1>LIBRARY MANAGEMENT SYSTEM</h1>
+        <FORM id="BookFrom">
+            <input
+            type="text"
+            id="booktitle"
+            placeholder="Book Title"
+            >
+            <input
+            type="text"
+            id="authourName"
+            placeholder="Authour Name"
+            >
+            <input
+            type="text"
+            id="category"
+            placeholder="Category / Genre"
+            >
+            <input
+            type="text"
+            id="isbnNumber"
+            placeholder="ISBN NUMBER OR BOOK ID"
+            >
+            <input
+            type="number"
+            id="publicationYear"
+            placeholder="Publication Year"
+            >
+            <select  id="avialabilityStatus">
+                <option value="">Select Avialability</option>
+                <option value="Avialable">avialable</option>
+                <option value="issued">issued</option>
+            </select>
+
+            <button type="submit" id="submitButton">
+                Add book
+            </button>
+        </FORM>
+
+        <p id="errorMassage"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Authour</th>
+                    <th>Category</th>
+                    <th>ISBN/ID</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="bookList">
+                
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
