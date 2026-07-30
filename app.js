@@ -184,3 +184,6 @@ function editBook(index) {
 
     submitButton.innerText = "Update Book";
 }
+
+
+// console.log(displayBooks);
