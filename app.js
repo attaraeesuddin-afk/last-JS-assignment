@@ -2,17 +2,17 @@ let books = [];
 
 let editIndex = -1;
 
-let bookFrom = document.getElementById("bookForm");
+let bookForm = document.getElementById("bookForm");
 
 let bookTitle = document.getElementById("bookTitle");
 let authorName = document.getElementById("authorName");
 let category = document.getElementById("category");
-let isbn = document.getElementById("isbn");
-let publicationYear = document.getElementById("pulicationYear");
-let avialabilityStatus = document.getElementById("avialabilityStatus");
+let isbn = document.getElementById("isbnNumber");
+let publicationYear = document.getElementById("publicationYear");
+let availabilityStatus = document.getElementById("availabilityStatus");
 
 let bookList = document.getElementById("bookList");
-let errorMessage = document.getElementById("errorMessage");
+let errorMassage = document.getElementById("errorMassage");
 let submitButton = document.getElementById("submitButton");
 
 let savedBooks = localStorage.getItem("books");
@@ -23,9 +23,9 @@ if (savedBooks !== null) {
 
 }
 
-DisplayBooks();
+displayBooks();
 
-bookFrom.addEventListener("submit", function(event ) {
+bookForm.addEventListener("submit", function(event ) {
 
 event.preventDefault();
 
@@ -37,6 +37,7 @@ let year = publicationYear.value.trim();
 let status = availabilityStatus.value;
 
 
+
 if (
         title === "" ||
         author === "" ||
@@ -45,12 +46,12 @@ if (
         year === "" ||
         status === ""
     ) {
-         errorMessage.innerText = "Please fill all fields.";
+         errorMassage.innerText = "Please fill all fields.";
 
         return;
     }
 
-    errorMessage.innerText = "";
+    errorMassage.innerText = "";
 
 let book = {
 
@@ -85,6 +86,8 @@ localStorage.setItem("books", JSON.stringify(books));
 });
 
 function displayBooks() {
+
+    bookList.innerHTML = "";
 
     if (books.length === 0) {
 
@@ -164,4 +167,20 @@ function deleteBook(index) {
 
     displayBooks();
 
+}
+
+function editBook(index) {
+
+    let book = books[index];
+
+    bookTitle.value = book.title;
+    authorName.value = book.author;
+    category.value = book.category;
+    isbn.value = book.isbn;
+    publicationYear.value = book.year;
+    availabilityStatus.value = book.status;
+
+    editIndex = index;
+
+    submitButton.innerText = "Update Book";
 }
